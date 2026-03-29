@@ -1,85 +1,144 @@
 import { useState } from "react";
-import { CloudFog } from "lucide-react";
 
-const themes = [
-  { id: "letting-go", label: "Letting Go", emoji: "🍂" },
-  { id: "gratitude", label: "Gratitude", emoji: "🌿" },
-  { id: "stillness", label: "Stillness", emoji: "🕯️" },
-  { id: "body-scan", label: "Body Scan", emoji: "🌊" },
+const intents = [
+  "calm anxiety",
+  "release tension",
+  "find focus",
+  "process emotions",
+  "drift to sleep",
+  "morning clarity",
 ];
 
-const sampleMeditations: Record<string, string> = {
-  "letting-go": `Find a comfortable position and let your eyes close softly.\n\nImagine you're holding a small stone in your palm — it carries all the weight you've been holding today. Feel its texture. Its warmth.\n\nNow, slowly open your hand. Watch it rest there, no longer gripped. You don't need to throw it away. Just stop holding on so tightly.\n\nWith each breath, let your fingers soften a little more. Let the weight be there without carrying it.\n\nYou are allowed to put things down.`,
-  "gratitude": `Settle into this moment. Let everything else wait.\n\nBring to mind one thing that nourished you today — perhaps a warm drink, a kind word, sunlight on your face.\n\nHold it gently in your awareness. Don't analyze it. Just feel the warmth of remembering.\n\nNow let another small gift rise. And another. They don't need to be grand.\n\nNotice how your chest softens as you gather these quiet blessings.`,
-  "stillness": `You don't need to go anywhere right now.\n\nLet the sounds around you become a gentle backdrop. Let your breath find its own rhythm — no need to guide it.\n\nImagine a candle flame in a room with no wind. Still. Steady. Bright without effort.\n\nYou are that flame right now. Simply being. No flicker, no striving.\n\nRest in the warmth of your own presence.`,
-  "body-scan": `Begin at the crown of your head. Notice what's there — tension, warmth, nothing at all. All of it is welcome.\n\nLet your attention drift down like warm water. Your forehead. Your jaw. Let it unhinge slightly.\n\nYour shoulders — they've been holding the day. Let them drop. Let them be heavy.\n\nMove through your arms, your hands, your fingertips. Each one softening.\n\nYour chest. Your belly. Let your breath move them gently, like a tide.\n\nYour legs, your feet, the ground beneath you. You are held.`,
-};
+const durations = [3, 5, 10];
+
+const sampleMeditation = `Let your eyes close, or soften your gaze on a single point. You don't need to be anywhere else.
+
+Notice the weight of your body wherever it rests. The places where you meet the surface beneath you. Let those points of contact become anchors — not holding you down, but holding you here.
+
+Breathe in through your nose. Slowly. Feel the air cool as it enters, warm as it leaves. There is nothing to fix in this breath. Nothing to improve. Just air, moving.
+
+If your mind reaches for a thought — and it will — don't fight it. Imagine the thought is a leaf on a stream. You see it. You let it pass. The stream continues.
+
+Now bring your attention to your hands. Feel the faintest pulse in your fingertips. That rhythm has been with you since before you could think. It doesn't need your attention to continue, but notice how it feels to give it.
+
+You are not your thoughts. You are the space in which they arise. And that space is vast, and quiet, and yours.
+
+Stay here for as long as you need. When you're ready, let the world back in — gently, like opening curtains to morning light.`;
 
 const MeditatePage = () => {
-  const [selectedTheme, setSelectedTheme] = useState<string | null>(null);
-  const [meditation, setMeditation] = useState<string | null>(null);
+  const [selectedIntent, setSelectedIntent] = useState<string | null>(null);
+  const [duration, setDuration] = useState(5);
   const [loading, setLoading] = useState(false);
+  const [meditation, setMeditation] = useState<string | null>(null);
 
-  const generate = (themeId: string) => {
-    setSelectedTheme(themeId);
+  const generate = () => {
+    if (!selectedIntent) return;
     setLoading(true);
-    // Simulate generation — in a real app this would call an AI API
+    // Simulated — would call edge function with Lovable AI
     setTimeout(() => {
-      setMeditation(sampleMeditations[themeId] || "");
+      setMeditation(sampleMeditation);
       setLoading(false);
-    }, 1500);
+    }, 2500);
+  };
+
+  const reset = () => {
+    setMeditation(null);
+    setSelectedIntent(null);
+    setDuration(5);
   };
 
   return (
     <div className="space-y-5">
-      <div className="animate-fade-in">
-        <h1 className="font-heading text-3xl text-candle-gradient">Meditate</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Choose a theme. A meditation will be crafted for you.
+      {/* Header */}
+      <div className="flex items-center justify-between animate-fade-in">
+        <h2 className="font-heading text-xl tracking-wide text-foreground lowercase">stillness</h2>
+      </div>
+
+      {/* Title */}
+      <div className="animate-fade-in" style={{ animationDelay: "0.05s" }}>
+        <h1 className="font-heading text-3xl text-candle-gradient">Guided Meditation</h1>
+        <p className="text-sm text-muted-foreground mt-1 font-body">
+          Personalised for this moment. Generated for you alone.
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        {themes.map(({ id, label, emoji }, i) => (
+      {!meditation ? (
+        <>
+          {/* Intent selector */}
+          <div className="card-stillness rounded-lg p-5 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            <span className="font-body text-xs text-muted-foreground block mb-3">
+              what do you need right now?
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {intents.map((intent) => (
+                <button
+                  key={intent}
+                  onClick={() => setSelectedIntent(intent)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-body transition-all duration-300 ${
+                    selectedIntent === intent
+                      ? "bg-candlelight/15 text-candlelight ring-1 ring-candlelight/40"
+                      : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80"
+                  }`}
+                >
+                  {intent}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Duration */}
+          <div className="flex gap-2 animate-fade-in" style={{ animationDelay: "0.15s" }}>
+            {durations.map((d) => (
+              <button
+                key={d}
+                onClick={() => setDuration(d)}
+                className={`flex-1 rounded-lg py-2.5 text-sm font-body transition-all duration-300 ${
+                  duration === d
+                    ? "bg-secondary text-foreground ring-1 ring-candlelight/30"
+                    : "bg-secondary/50 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {d} min
+              </button>
+            ))}
+          </div>
+
+          {/* Generate button */}
           <button
-            key={id}
-            onClick={() => generate(id)}
-            className={`card-stillness rounded-lg p-4 text-left transition-all duration-300 animate-fade-in hover:bg-secondary/50 ${
-              selectedTheme === id ? "ring-1 ring-primary" : ""
-            }`}
-            style={{ animationDelay: `${i * 0.05}s` }}
+            onClick={generate}
+            disabled={!selectedIntent || loading}
+            className="w-full rounded-lg py-3.5 font-heading text-lg text-primary-foreground transition-all duration-300 disabled:opacity-40 animate-fade-in"
+            style={{
+              animationDelay: "0.2s",
+              background: "linear-gradient(135deg, hsl(155,25%,28%), hsl(155,20%,22%))",
+            }}
           >
-            <span className="text-2xl block mb-1">{emoji}</span>
-            <span className="text-sm text-foreground">{label}</span>
+            {loading ? "Generating…" : "Generate my meditation ✦"}
           </button>
-        ))}
-      </div>
-
-      {loading && (
-        <div className="card-stillness rounded-lg p-8 flex flex-col items-center gap-3 animate-fade-in">
-          <CloudFog className="h-8 w-8 text-muted-foreground animate-breathe" />
-          <p className="text-sm text-muted-foreground">Crafting your meditation…</p>
-        </div>
-      )}
-
-      {meditation && !loading && (
+        </>
+      ) : (
+        /* Meditation script */
         <div className="card-stillness rounded-lg p-6 animate-fade-in">
-          <div className="prose prose-sm max-w-none">
+          <div className="space-y-4">
             {meditation.split("\n\n").map((para, i) => (
               <p
                 key={i}
-                className="text-sm leading-relaxed text-foreground/90 mb-4 last:mb-0 animate-fade-in"
-                style={{ animationDelay: `${i * 0.15}s` }}
+                className="font-heading italic text-foreground/90 animate-fade-in"
+                style={{
+                  fontSize: "15px",
+                  lineHeight: "1.8",
+                  animationDelay: `${i * 0.12}s`,
+                }}
               >
                 {para}
               </p>
             ))}
           </div>
           <button
-            onClick={() => { setMeditation(null); setSelectedTheme(null); }}
-            className="mt-5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+            onClick={reset}
+            className="mt-6 text-xs text-muted-foreground hover:text-foreground transition-colors font-body"
           >
-            Choose another theme
+            Begin again
           </button>
         </div>
       )}
