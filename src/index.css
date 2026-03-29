@@ -6,43 +6,43 @@
 
 @layer base {
   :root {
-    --background: 220 35% 7%;
+    --background: 213 52% 11%;
     --foreground: 38 25% 88%;
 
-    --card: 220 30% 11%;
+    --card: 213 45% 14%;
     --card-foreground: 38 25% 88%;
 
-    --popover: 220 30% 11%;
+    --popover: 213 45% 14%;
     --popover-foreground: 38 25% 88%;
 
     --primary: 155 25% 28%;
     --primary-foreground: 38 25% 92%;
 
-    --secondary: 220 25% 14%;
+    --secondary: 213 35% 16%;
     --secondary-foreground: 38 20% 80%;
 
-    --muted: 220 20% 15%;
+    --muted: 213 25% 18%;
     --muted-foreground: 220 15% 55%;
 
     --accent: 35 80% 55%;
-    --accent-foreground: 220 35% 7%;
+    --accent-foreground: 213 52% 11%;
 
     --destructive: 0 60% 45%;
     --destructive-foreground: 38 25% 92%;
 
-    --border: 220 20% 18%;
-    --input: 220 20% 18%;
+    --border: 42 50% 70%;
+    --input: 213 25% 18%;
     --ring: 155 25% 28%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 220 30% 9%;
+    --sidebar-background: 213 48% 12%;
     --sidebar-foreground: 38 25% 88%;
     --sidebar-primary: 155 25% 28%;
     --sidebar-primary-foreground: 38 25% 92%;
-    --sidebar-accent: 220 25% 14%;
+    --sidebar-accent: 213 35% 16%;
     --sidebar-accent-foreground: 38 20% 80%;
-    --sidebar-border: 220 20% 18%;
+    --sidebar-border: 42 50% 70%;
     --sidebar-ring: 155 25% 28%;
 
     /* Custom tokens */
@@ -50,10 +50,11 @@
     --candlelight-glow: 30 70% 45%;
     --forest: 155 25% 28%;
     --forest-light: 155 20% 35%;
-    --navy-deep: 220 35% 7%;
-    --navy-mid: 220 30% 11%;
+    --navy-deep: 213 52% 11%;
+    --navy-mid: 213 45% 14%;
     --warm-cream: 38 25% 88%;
     --warm-cream-dim: 38 15% 65%;
+    --gold-border: 42 50% 70%;
 
     --font-heading: 'Cormorant Garamond', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
@@ -68,6 +69,11 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, hsla(35, 80%, 55%, 0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, hsla(30, 70%, 45%, 0.04) 0%, transparent 80%),
+      hsl(213, 52%, 11%);
+    min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -94,6 +100,7 @@
 
   .card-stillness {
     background: linear-gradient(145deg, hsl(var(--navy-mid)), hsl(var(--navy-deep) / 0.8));
-    border: 1px solid hsl(var(--border));
+    border: 1px solid rgba(232, 201, 122, 0.12);
+    box-shadow: 0 4px 24px -4px hsla(35, 80%, 55%, 0.05);
   }
 }
