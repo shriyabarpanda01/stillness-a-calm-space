@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import BreathAnchorOverlay from "@/components/BreathAnchorOverlay";
+import BeautifulThingScreen from "@/components/BeautifulThingScreen";
 
 const moods = [
   { emoji: "🌊", label: "Overwhelmed" },
