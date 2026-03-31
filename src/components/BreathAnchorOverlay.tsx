@@ -31,14 +31,8 @@ const BreathAnchorOverlay = ({ onClose }: { onClose: () => void }) => {
     const timer = setInterval(() => {
       setCount((prev) => {
         if (prev <= 1) {
-          setPhaseIndex((pi) => {
-            const next = (pi + 1) % PHASES.length;
-            // We need to set the count for the NEXT phase
-            // Using a timeout to avoid state update during render
-            setTimeout(() => setCount(PHASES[next].duration), 0);
-            return next;
-          });
-          return 0; // temporary
+          setPhaseIndex((pi) => (pi + 1) % PHASES.length);
+          return 0;
         }
         return prev - 1;
       });
@@ -48,8 +42,8 @@ const BreathAnchorOverlay = ({ onClose }: { onClose: () => void }) => {
 
   // Reset count when phase changes
   useEffect(() => {
-    setCount(phase.duration);
-  }, [phaseIndex, phase.duration]);
+    setCount(PHASES[phaseIndex].duration);
+  }, [phaseIndex]);
 
   const newPrompt = useCallback(() => {
     let next: string;
