@@ -19,7 +19,7 @@ const GROUNDING_PROMPTS = [
 
 const BreathAnchorOverlay = ({ onClose }: { onClose: () => void }) => {
   const [phaseIndex, setPhaseIndex] = useState(0);
-  const [count, setCount] = useState(PHASES[0].duration);
+  const [count, setCount] = useState<number>(PHASES[0].duration);
   const [prompt, setPrompt] = useState(() =>
     GROUNDING_PROMPTS[Math.floor(Math.random() * GROUNDING_PROMPTS.length)]
   );
