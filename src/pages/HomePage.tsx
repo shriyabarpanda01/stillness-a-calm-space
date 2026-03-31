@@ -23,6 +23,8 @@ const formatTime = (date: Date) =>
 const HomePage = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const [now, setNow] = useState(new Date());
+  const [showBreath, setShowBreath] = useState(false);
+  const [showBeautiful, setShowBeautiful] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 60_000);
