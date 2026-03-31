@@ -33,6 +33,9 @@ const HomePage = () => {
 
   const hour = now.getHours();
 
+  if (showBreath) return <BreathAnchorOverlay onClose={() => setShowBreath(false)} />;
+  if (showBeautiful) return <BeautifulThingScreen onBack={() => setShowBeautiful(false)} />;
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -88,7 +91,10 @@ const HomePage = () => {
       {/* Cards */}
       <div className="space-y-4 animate-fade-in" style={{ animationDelay: "0.15s" }}>
         {/* Card 1 — Breath & Anchor */}
-        <div className="card-stillness rounded-lg p-5 flex items-start gap-4">
+        <button
+          onClick={() => setShowBreath(true)}
+          className="w-full text-left card-stillness rounded-lg p-5 flex items-start gap-4 transition-colors hover:border-candlelight/20"
+        >
           <div className="flex-1 min-w-0">
             <span className="text-[10px] uppercase tracking-widest text-candlelight/70 font-body">
               breath &amp; anchor
@@ -97,17 +103,20 @@ const HomePage = () => {
             <p className="text-sm text-muted-foreground mt-1 font-body leading-relaxed">
               A 3-minute breathing ritual with one grounding question.
             </p>
-            <span className="inline-block mt-3 text-xs text-candlelight font-body cursor-pointer hover:text-candlelight/80 transition-colors">
+            <span className="inline-block mt-3 text-xs text-candlelight font-body">
               Begin →
             </span>
           </div>
           <div className="flex-shrink-0 w-12 h-12 rounded-full bg-candlelight/10 flex items-center justify-center glow-candle">
             <span className="text-xl">🕯</span>
           </div>
-        </div>
+        </button>
 
         {/* Card 2 — One Beautiful Thing */}
-        <div className="card-stillness rounded-lg p-5 flex items-start gap-4">
+        <button
+          onClick={() => setShowBeautiful(true)}
+          className="w-full text-left card-stillness rounded-lg p-5 flex items-start gap-4 transition-colors hover:border-candlelight/20"
+        >
           <div className="flex-1 min-w-0">
             <span className="text-[10px] uppercase tracking-widest text-candlelight/70 font-body">
               one beautiful thing
@@ -116,14 +125,14 @@ const HomePage = () => {
             <p className="text-sm text-muted-foreground mt-1 font-body leading-relaxed">
               Name one thing of beauty from your day.
             </p>
-            <span className="inline-block mt-3 text-xs text-candlelight font-body cursor-pointer hover:text-candlelight/80 transition-colors">
+            <span className="inline-block mt-3 text-xs text-candlelight font-body">
               Open →
             </span>
           </div>
           <div className="flex-shrink-0 w-12 h-12 rounded-full bg-forest/15 flex items-center justify-center glow-candle">
             <span className="text-xl">🌿</span>
           </div>
-        </div>
+        </button>
       </div>
     </div>
   );
