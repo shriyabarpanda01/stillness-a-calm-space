@@ -125,7 +125,7 @@ const BeautifulThingScreen = ({ onBack }: { onBack: () => void }) => {
               captured
             </p>
             <div
-              className="flex gap-3 overflow-x-auto pb-2"
+              className="flex gap-3 overflow-x-auto pb-2 flex-row-reverse"
               style={{ scrollbarWidth: "none" }}
             >
               {captures.map((c, i) => (
@@ -133,8 +133,8 @@ const BeautifulThingScreen = ({ onBack }: { onBack: () => void }) => {
                   key={i}
                   className="flex-shrink-0 w-48 card-stillness rounded-lg p-3"
                 >
-                  <p className="text-xs text-candlelight font-heading italic truncate">
-                    "{c.text}"
+                  <p className="text-xs text-candlelight font-heading italic line-clamp-2">
+                    "{c.text.length > 50 ? c.text.slice(0, 50) + "…" : c.text}"
                   </p>
                   <p className="text-[10px] text-muted-foreground font-body mt-1.5">
                     {c.time}
